@@ -8,11 +8,11 @@ package main
 // iterative (best space and time complexity)
 
 func climbStairs(n int) int {
-	prev, curr := 1, 1
+	prev, curr := 0, 1
 	for range n {
-		prev, curr = curr, prev+curr
+		prev, curr = curr, curr+prev
 	}
-	return prev
+	return curr
 }
 
 // dynamic programming
