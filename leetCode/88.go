@@ -1,4 +1,7 @@
 // https://leetcode.com/problems/merge-sorted-array
+// N is passed n, M is passed m.
+// time complexity is O(N+M)
+// space complexity is O(1)
 
 package main
 
