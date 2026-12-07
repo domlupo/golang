@@ -6,14 +6,14 @@
 package main
 
 func moveZeroes(nums []int) {
-	var z, n int
-	for n < len(nums) {
-		if n <= z || nums[n] == 0 {
-			n++
-		} else if nums[z] != 0 {
-			z++
+	var i, zero int
+	for i < len(nums) {
+		if i < zero || nums[i] == 0 {
+			i++
+		} else if nums[zero] != 0 {
+			zero++
 		} else {
-			nums[n], nums[z] = nums[z], nums[n]
+			nums[i], nums[zero] = nums[zero], nums[i]
 		}
 	}
 }
