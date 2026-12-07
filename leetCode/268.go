@@ -6,10 +6,10 @@
 package main
 
 func missingNumber(nums []int) int {
-	ans := len(nums)
+	var ans int
 	for i := range nums {
-		ans ^= i
-		ans ^= nums[i]
+		ans += (i + 1)
+		ans -= nums[i]
 	}
 	return ans
 }
