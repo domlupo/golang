@@ -12,16 +12,17 @@ import (
 
 func minimumAbsDifference(arr []int) [][]int {
 	slices.Sort(arr)
-
 	minAbsDiff := math.MaxInt
-	for i := 1; i < len(arr); i++ {
-		minAbsDiff = min(minAbsDiff, arr[i]-arr[i-1])
-	}
-
 	var ans [][]int
-	for i := 1; i < len(arr); i++ {
-		if arr[i]-arr[i-1] == minAbsDiff {
-			ans = append(ans, []int{arr[i-1], arr[i]})
+	for n := 1; n < len(arr); n++ {
+		diff := arr[n] - arr[n-1]
+		if diff < minAbsDiff {
+			ans = [][]int{}
+			minAbsDiff = diff
+		}
+
+		if diff == minAbsDiff {
+			ans = append(ans, []int{arr[n-1], arr[n]})
 		}
 	}
 	return ans
