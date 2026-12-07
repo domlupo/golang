@@ -1,19 +1,19 @@
 // https://leetcode.com/problems/number-of-lines-to-write-string/
+// N is the length of s
+// time complexity is O(N)
+// space complexity is O(1)
 
 package main
 
 func numberOfLines(widths []int, s string) []int {
-	lines := 1
-	var pixels int
-	for _, c := range s {
-		i := int(c - 'a')
-		charPixels := widths[i]
-		if pixels+charPixels > 100 {
+	lines, pixels := 1, 0
+	for _, r := range s {
+		w := widths[r-'a']
+		if pixels+w > 100 {
 			lines++
 			pixels = 0
 		}
-		pixels += charPixels
+		pixels += w
 	}
-
 	return []int{lines, pixels}
 }
