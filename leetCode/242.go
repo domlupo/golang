@@ -10,10 +10,12 @@ func isAnagram(s string, t string) bool {
 		return false
 	}
 
-	var counts [26]int
-	for i := 0; i < len(s); i++ {
-		counts[s[i]-'a']++
-		counts[t[i]-'a']--
+	counts := make(map[byte]int)
+	var i int
+	for i < len(s) {
+		counts[s[i]]++
+		counts[t[i]]--
+		i++
 	}
 
 	for _, count := range counts {
@@ -21,6 +23,5 @@ func isAnagram(s string, t string) bool {
 			return false
 		}
 	}
-
 	return true
 }
