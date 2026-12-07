@@ -1,11 +1,14 @@
 // https://leetcode.com/problems/third-maximum-number/solutions/
+// N is the length of nums
+// time complexity is O(N)
+// space complexity is O(1)
 
 package main
 
 import "math"
 
 func thirdMax(nums []int) int {
-	first := nums[0]
+	first := math.MinInt
 	second := math.MinInt
 	third := math.MinInt
 
