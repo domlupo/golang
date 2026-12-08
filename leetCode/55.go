@@ -6,13 +6,13 @@
 package main
 
 func canJump(nums []int) bool {
-	var maxReach int
-
-	for ni, n := range nums {
-		if ni <= maxReach {
-			maxReach = max(maxReach, ni+n)
+	var maxPos int
+	for i, n := range nums {
+		if maxPos >= i {
+			maxPos = max(maxPos, n+i)
+		} else {
+			return false
 		}
 	}
-
-	return maxReach >= len(nums)-1
+	return true
 }
