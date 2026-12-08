@@ -8,16 +8,18 @@ package main
 func rotate(matrix [][]int) {
 	// transpose
 	for r := range matrix {
-		for c := r + 1; c < len(matrix); c++ {
+		for c := r + 1; c < len(matrix[0]); c++ {
 			matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]
 		}
 	}
 
-	// reverse rows
-	for r := range matrix {
-		for lc := 0; lc < len(matrix)/2; lc++ {
-			rc := len(matrix) - 1 - lc
-			matrix[r][lc], matrix[r][rc] = matrix[r][rc], matrix[r][lc]
+	// swap cols
+	for row := range matrix[0] {
+		l, r := 0, len(matrix[0])-1
+		for l < r {
+			matrix[row][l], matrix[row][r] = matrix[row][r], matrix[row][l]
+			l++
+			r--
 		}
 	}
 }
