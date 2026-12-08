@@ -6,26 +6,27 @@
 package main
 
 func myPow(x float64, n int) float64 {
-	denominator := n < 0
-	if denominator {
+	var negative bool
+	if n < 0 {
+		negative = true
 		n *= -1
 	}
 
-	val := 1.0
+	product := 1.0
 	for n > 0 {
 		mult := x
 		exp := 1
-		for exp*2 <= n {
-			exp *= 2
+		for exp*2 < n {
 			mult *= mult
+			exp *= 2
 		}
-		val *= mult
+		product *= mult
 		n -= exp
 	}
 
-	if denominator {
-		return 1.0 / val
+	if negative {
+		return 1.0 / product
 	} else {
-		return val
+		return product
 	}
 }
