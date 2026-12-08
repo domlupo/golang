@@ -8,17 +8,18 @@ package main
 import "strconv"
 
 func fizzBuzz(n int) []string {
-	ans := make([]string, n+1)
-	for i := range ans {
-		if i%3 == 0 && i%5 == 0 {
+	ans := make([]string, n)
+	for i := range n {
+		n := i + 1
+		if n%3 == 0 && n%5 == 0 {
 			ans[i] = "FizzBuzz"
-		} else if i%3 == 0 {
+		} else if n%3 == 0 {
 			ans[i] = "Fizz"
-		} else if i%5 == 0 {
+		} else if n%5 == 0 {
 			ans[i] = "Buzz"
 		} else {
-			ans[i] = strconv.Itoa(i)
+			ans[i] = strconv.Itoa(n)
 		}
 	}
-	return ans[1:]
+	return ans
 }
