@@ -6,15 +6,14 @@
 package main
 
 func findPeakElement(nums []int) int {
-	if len(nums) >= 2 && nums[0] > nums[1] {
+	if len(nums) == 1 || len(nums) >= 2 && nums[0] > nums[1] {
 		return 0
 	} else if len(nums) >= 2 && nums[len(nums)-1] > nums[len(nums)-2] {
 		return len(nums) - 1
 	}
 
-	var l int
-	r := len(nums) - 1
-	for l < r {
+	l, r := 0, len(nums)-1
+	for l <= r {
 		m := (l + r) / 2
 		if m > 0 && m < len(nums)-1 && nums[m] > nums[m-1] && nums[m] > nums[m+1] {
 			return m
@@ -24,6 +23,5 @@ func findPeakElement(nums []int) int {
 			l = m + 1
 		}
 	}
-
 	return l
 }
