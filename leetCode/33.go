@@ -8,33 +8,27 @@ package main
 func search33(nums []int, target int) int {
 	l, r := 0, len(nums)-1
 
-	// set both l and r to split point which is the lowest value in nums
-	for l < r {
-		m := (l + r) / 2
-		if nums[m] < nums[len(nums)-1] {
-			r = m
-		} else {
-			l = m + 1
-		}
-	}
-
-	split := l
-	if target >= nums[split] && target <= nums[len(nums)-1] {
-		l = split
-		r = len(nums) - 1
-	} else {
-		l = 0
-		r = split - 1
-	}
-
 	for l <= r {
 		m := (l + r) / 2
-		if nums[m] == target {
+		n := nums[m]
+		if n == target {
 			return m
-		} else if nums[m] > target {
-			r = m - 1
+		}
+
+		if nums[l] <= nums[m] {
+			// left side sorted
+			if target >= nums[l] && target <= nums[m] {
+				r = m - 1
+			} else {
+				l = m + 1
+			}
 		} else {
-			l = m + 1
+			// right side sorted
+			if target >= nums[m] && target <= nums[r] {
+				l = m + 1
+			} else {
+				r = m - 1
+			}
 		}
 	}
 
