@@ -10,20 +10,20 @@ func maximalSquare(matrix [][]byte) int {
 
 	var ans int
 	for r := range matrix {
-		temp := make([]int, len(matrix[r]))
-		for c := range matrix[r] {
+		next := make([]int, len(dp))
+		for c := range matrix[0] {
 			if matrix[r][c] == '0' {
 				continue
 			}
 
 			if c == 0 {
-				temp[c] = 1
+				next[c] = 1
 			} else {
-				temp[c] = 1 + min(temp[c-1], dp[c-1], dp[c])
+				next[c] = 1 + min(next[c-1], dp[c-1], dp[c])
 			}
-			ans = max(ans, temp[c])
+			ans = max(ans, next[c])
 		}
-		dp = temp
+		dp = next
 	}
 
 	return ans * ans
