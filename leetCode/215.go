@@ -9,14 +9,13 @@ import "container/heap"
 
 func findKthLargest(nums []int, k int) int {
 	h := &MinHeap215{}
-	heap.Init(h)
 	for _, n := range nums {
 		heap.Push(h, n)
 		if h.Len() > k {
 			heap.Pop(h)
 		}
 	}
-	return (*h)[0]
+	return heap.Pop(h).(int)
 }
 
 type MinHeap215 []int
