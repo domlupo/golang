@@ -1,46 +1,36 @@
-// https://leetcode.com/problems/generate-parentheses/
-// https://en.wikipedia.org/wiki/Catalan_number
-// N is passed n
-// time complexity is O((N * 4^N)/n^3/2)) -> O(4^N/sqrt(N))
-// space complexity is O(N)
+// https://leetcode.com/problems/merge-two-sorted-lists/
+// M is number of list1 nodes, N is the numbers of list2 nodes.
+// time complexity is O(M + N)
+// space complexity is O(1)
 
 package main
 
-func generateParenthesis(n int) []string {
-	var ans []string
-	backtrack22(&ans, []byte{}, n*2, 0, 0)
-	return ans
+type ListNode struct {
+	Val  int
+	Next *ListNode
 }
 
-func backtrack22(ans *[]string, comb []byte, size, l, r int) {
-	if len(comb) == size {
-		*ans = append(*ans, string(comb))
-		return
+func mergeTwoSortedLists(list1 *ListNode, list2 *ListNode) *ListNode {
+	dummy := &ListNode{}
+	curr := dummy
+	p1, p2 := list1, list2
+
+	for p1 != nil && p2 != nil {
+		if p1.Val <= p2.Val {
+			curr.Next = p1
+			p1 = p1.Next
+		} else {
+			curr.Next = p2
+			p2 = p2.Next
+		}
+		curr = curr.Next
+	}
+	if p1 != nil {
+		curr.Next = p1
+	}
+	if p2 != nil {
+		curr.Next = p2
 	}
 
-	if l+1 <= size/2 {
-		backtrack22(ans, append(comb, '('), size, l+1, r)
-	}
-	if r+1 <= l {
-		backtrack22(ans, append(comb, ')'), size, l, r+1)
-	}
+	return dummy.Next
 }
-
-// cancel if right is greater than left or left greater than half
-
-// n = 2
-// ( -> ok
-// ) -> cancel
-
-// () -> ok
-// (( -> ok
-
-// ()( -> ok
-// ()) -> cancel
-// (() -> ok
-// ((( -> cancel
-
-// ()() -> ok
-// ()(( -> cancel
-// (()) -> ok
-// (()( -> cancel
