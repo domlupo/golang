@@ -17,6 +17,5 @@ func twoSum167(numbers []int, target int) []int {
 			r--
 		}
 	}
-
 	return []int{l + 1, r + 1}
 }
