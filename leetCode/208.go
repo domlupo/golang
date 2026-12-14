@@ -1,46 +1,42 @@
-// https://leetcode.com/problems/implement-trie-prefix-tree/
-// N is the length of the string
-// time complexity is O(N) for Insert, Search and StartsWith
-// space complexity is O(N) for Insert and O(1) for Search and StartsWith
+// https://leetcode.com/problems/course-schedule-ii/
+// M is the number of courses, N is the number of prerequisites
+// time complexity is O(M + N)
+// space complexity is O(M + N)
 
 package main
 
-type Trie struct {
-	next [26]*Trie
-	end  bool
-}
+func findOrder(numCourses int, prerequisites [][]int) []int {
+	degrees := make([]int, numCourses)
+	nexts := make(map[int][]int)
 
-func Constructor208() Trie {
-	return Trie{}
-}
-
-func (this *Trie) Insert(word string) {
-	curr := this
-	for _, b := range word {
-		if curr.next[b-'a'] == nil {
-			curr.next[b-'a'] = &Trie{}
-		}
-		curr = curr.next[b-'a']
+	for _, c := range prerequisites {
+		degrees[c[0]]++
+		nexts[c[1]] = append(nexts[c[1]], c[0])
 	}
-	curr.end = true
-}
 
-func (this *Trie) Search(word string) bool {
-	t := this.walk(word)
-	return t != nil && t.end
-}
-
-func (this *Trie) StartsWith(prefix string) bool {
-	return this.walk(prefix) != nil
-}
-
-func (this *Trie) walk(s string) *Trie {
-	curr := this
-	for _, b := range s {
-		if curr.next[b-'a'] == nil {
-			return nil
+	var q []int
+	for i, degree := range degrees {
+		if degree == 0 {
+			q = append(q, i)
 		}
-		curr = curr.next[b-'a']
 	}
-	return curr
+
+	var ans []int
+	for len(q) > 0 {
+		c := q[0]
+		q = q[1:]
+		ans = append(ans, c)
+		for _, next := range nexts[c] {
+			degrees[next]--
+			if degrees[next] == 0 {
+				q = append(q, next)
+			}
+		}
+	}
+
+	if len(ans) != numCourses {
+		return []int{}
+	} else {
+		return ans
+	}
 }
