@@ -24,6 +24,25 @@ func sortColors(nums []int) {
 	}
 }
 
+// remember the below case
+
+// p
+// z   t
+// 1 2 0
+
+//   p
+// z   t
+// 1 2 0
+
+//   p
+// z t
+// 1 0 2
+
+//   p
+//   t
+//   z
+// 0 1
+
 // counting sort, not single pass
 func sortColors1(nums []int) {
 	var zeros, ones int
