@@ -13,29 +13,22 @@ func numIslands(grid [][]byte) int {
 	}
 
 	var ans int
-	for row := range grid {
-		for col := range grid[0] {
-			if !isLand(grid, row, col) || visited[row][col] {
-				continue
-			}
-
-			ans += 1
-			q := []int{row, col}
-			for len(q) > 0 {
-				r := q[0]
-				c := q[1]
-				q = q[2:]
-				if !isLand(grid, r, c) || visited[r][c] {
-					continue
-				}
-				visited[r][c] = true
-				q = append(q, r-1, c, r+1, c, r, c-1, r, c+1)
-			}
+	for r := range grid {
+		for c := range grid[0] {
+			ans += explore200(grid, visited, r, c)
 		}
 	}
 	return ans
 }
 
-func isLand(grid [][]byte, r, c int) bool {
-	return r >= 0 && r < len(grid) && c >= 0 && c < len(grid[0]) && grid[r][c] == '1'
+func explore200(grid [][]byte, visited [][]bool, r, c int) int {
+	if r < 0 || r >= len(grid) || c < 0 || c >= len(grid[0]) || visited[r][c] || grid[r][c] == '0' {
+		return 0
+	}
+	visited[r][c] = true
+	explore200(grid, visited, r-1, c)
+	explore200(grid, visited, r+1, c)
+	explore200(grid, visited, r, c-1)
+	explore200(grid, visited, r, c+1)
+	return 1
 }
