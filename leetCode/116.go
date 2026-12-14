@@ -13,11 +13,11 @@ type Node116 struct {
 }
 
 func connect(root *Node116) *Node116 {
-	for leftmost := root; leftmost != nil; leftmost = leftmost.Left {
-		for curr := leftmost; curr != nil && curr.Left != nil; curr = curr.Next {
-			curr.Left.Next = curr.Right
-			if curr.Next != nil {
-				curr.Right.Next = curr.Next.Left
+	for leftmost := root; leftmost != nil && leftmost.Left != nil; leftmost = leftmost.Left {
+		for n := leftmost; n != nil; n = n.Next {
+			n.Left.Next = n.Right
+			if n.Next != nil {
+				n.Right.Next = n.Next.Left
 			}
 		}
 	}
@@ -33,6 +33,6 @@ func connectRec(root *Node116) *Node116 {
 		root.Right.Next = root.Next.Left
 	}
 	connectRec(root.Left)
-	connect(root.Right)
+	connectRec(root.Right)
 	return root
 }
