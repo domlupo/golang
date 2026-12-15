@@ -8,16 +8,16 @@ package main
 
 func longestUnivaluePath(root *TreeNode) int {
 	var ans int
-	explore687(root, &ans)
+	maxChain(root, &ans)
 	return ans
 }
 
-func explore687(n *TreeNode, ans *int) int {
+func maxChain(n *TreeNode, ans *int) int {
 	if n == nil {
 		return 0
 	}
-	l := explore687(n.Left, ans)
-	r := explore687(n.Right, ans)
+	l := maxChain(n.Left, ans)
+	r := maxChain(n.Right, ans)
 	var la, ra int
 	if n.Left != nil && n.Left.Val == n.Val {
 		la = l + 1
