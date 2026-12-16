@@ -8,40 +8,40 @@ package main
 import "strings"
 
 type dir struct {
-	children map[string]*dir
-	path     string
+	next map[string]*dir
+	path string
 }
 
 func removeSubfolders(folder []string) []string {
-	root := &dir{children: make(map[string]*dir)}
+	root := &dir{next: make(map[string]*dir)}
 
+	// build dirs
 	for _, f := range folder {
-		strs := strings.Split(f[1:], "/")
 		curr := root
-		for _, s := range strs {
-			n := curr.children[s]
+		for _, s := range strings.Split(f, "/")[1:] {
+			n := curr.next[s]
 			if n == nil {
-				n = &dir{children: make(map[string]*dir)}
-				curr.children[s] = n
+				n = &dir{next: make(map[string]*dir)}
+				curr.next[s] = n
 			}
 			curr = n
 		}
 		curr.path = f
 	}
 
+	// remove sub folders via bfs
 	var ans []string
 	q := []*dir{root}
 	for len(q) > 0 {
 		d := q[0]
 		q = q[1:]
-		if d.path != "" {
-			ans = append(ans, d.path)
-			continue
-		}
-		for _, child := range d.children {
-			q = append(q, child)
+		for _, n := range d.next {
+			if n.path != "" {
+				ans = append(ans, n.path)
+			} else {
+				q = append(q, n)
+			}
 		}
 	}
-
 	return ans
 }
