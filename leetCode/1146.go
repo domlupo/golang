@@ -5,21 +5,22 @@
 
 package main
 
-type record struct {
+type update struct {
 	id, val int
 }
 
 type SnapshotArray struct {
-	records [][]record
+	records [][]update
 	id      int
 }
 
 func Constructor1146(length int) SnapshotArray {
-	return SnapshotArray{records: make([][]record, length)}
+	return SnapshotArray{records: make([][]update, length)}
 }
 
 func (this *SnapshotArray) Set(index int, val int) {
-	this.records[index] = append(this.records[index], record{id: this.id, val: val})
+	u := update{id: this.id, val: val}
+	this.records[index] = append(this.records[index], u)
 }
 
 func (this *SnapshotArray) Snap() int {
@@ -28,9 +29,9 @@ func (this *SnapshotArray) Snap() int {
 }
 
 func (this *SnapshotArray) Get(index int, snap_id int) int {
-	var ans int
 	records := this.records[index]
 	l, r := 0, len(records)-1
+	var ans int
 	for l <= r {
 		m := (l + r) / 2
 		if records[m].id <= snap_id {
