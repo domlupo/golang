@@ -5,43 +5,36 @@
 
 package main
 
-type data struct {
-	value     string
-	timestamp int
+type TimeVal struct {
+	t int
+	v string
 }
 
 type TimeMap struct {
-	mp map[string][]data
+	mp map[string][]TimeVal
 }
 
 func Constructor981() TimeMap {
-	return TimeMap{
-		mp: make(map[string][]data),
-	}
+	return TimeMap{mp: make(map[string][]TimeVal)}
 }
 
 func (this *TimeMap) Set(key string, value string, timestamp int) {
-	d := data{value: value, timestamp: timestamp}
-	this.mp[key] = append(this.mp[key], d)
+	tv := TimeVal{t: timestamp, v: value}
+	this.mp[key] = append(this.mp[key], tv)
 }
 
 func (this *TimeMap) Get(key string, timestamp int) string {
-	vals, ok := this.mp[key]
-	if !ok || vals[0].timestamp > timestamp {
-		return ""
-	}
-
-	var l int
-	r := len(vals) - 1
+	a := this.mp[key]
+	var ans string
+	l, r := 0, len(a)-1
 	for l <= r {
 		m := (l + r) / 2
-		ts := vals[m].timestamp
-		if ts > timestamp {
-			r = m - 1
-		} else {
+		if a[m].t <= timestamp {
+			ans = a[m].v
 			l = m + 1
+		} else {
+			r = m - 1
 		}
 	}
-
-	return vals[r].value
+	return ans
 }
