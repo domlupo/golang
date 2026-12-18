@@ -1,4 +1,4 @@
-// https://leetcode.com/problems/two-sum/
+// https://leetcode.com/problems/combinations/
 // time complexity is very hard to calculate since backtracking is used.
 // space complexity is O(k) where k is length of combination due to recursion call stack.
 

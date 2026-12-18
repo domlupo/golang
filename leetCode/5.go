@@ -1,4 +1,4 @@
-// https://leetcode.com/problems/longest-palindrome/
+// https://leetcode.com/problems/longest-palindromic-substring/
 // N is the length of s
 // time complexity is O(N*N)
 // space complexity is O(1)

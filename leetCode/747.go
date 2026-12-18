@@ -1,35 +1,27 @@
-// https://leetcode.com/problems/cheapest-flights-within-k-stops/
-// N is the passed N, K is the passed k, E is the length of flights.
-// time complexity is O(K * (N + E))
-// space complexity is O(N)
+// https://leetcode.com/problems/largest-number-at-least-twice-of-others/
 
 package main
 
-import (
-	"math"
-	"slices"
-)
+import "math"
 
-func findCheapestPrice(n int, flights [][]int, src int, dst int, k int) int {
-	cheapest := make([]int, n)
-	for i := range cheapest {
-		cheapest[i] = math.MaxInt
-	}
-	cheapest[src] = 0
+func dominantIndex(nums []int) int {
+	var firstI int
+	first := math.MinInt
+	second := math.MinInt
 
-	for range k + 1 {
-		next := slices.Clone(cheapest)
-		for _, f := range flights {
-			from, to, cost := f[0], f[1], f[2]
-			if cheapest[from] != math.MaxInt {
-				next[to] = min(next[to], cheapest[from]+cost)
-			}
+	for i := 0; i < len(nums); i++ {
+		if nums[i] > first {
+			second = first
+			first = nums[i]
+			firstI = i
+		} else if nums[i] > second {
+			second = nums[i]
 		}
-		cheapest = next
 	}
 
-	if cheapest[dst] == math.MaxInt {
+	if first >= second*2 {
+		return firstI
+	} else {
 		return -1
 	}
-	return cheapest[dst]
 }

@@ -1,4 +1,4 @@
-// https://neetcode.io/problems/counting-bits
+// https://leetcode.com/problems/counting-bits/
 // N is n value.
 // time complexity is O(N)
 // space complexity is O(1)

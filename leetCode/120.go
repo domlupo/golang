@@ -1,4 +1,4 @@
-// https://leetcode.com/problems/two-sum/
+// https://leetcode.com/problems/triangle/
 // N is number of rows in triangle
 // time complexity is O(N * N)
 // space complexity is O(N)

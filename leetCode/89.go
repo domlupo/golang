@@ -1,4 +1,4 @@
-// https://leetcode.com/problems/two-sum/
+// https://leetcode.com/problems/gray-code/
 // n is the number of bits used
 // time complexity is O(2^n)
 // space complexity is O(1)
